@@ -80,6 +80,13 @@ importers:
         version: 5.9.3
 
   packages/data-refinery:
+    dependencies:
+      '@artwalk/citizen-science':
+        specifier: workspace:*
+        version: link:../citizen-science
+      '@artwalk/missions':
+        specifier: workspace:*
+        version: link:../missions
     devDependencies:
       typescript:
         specifier: ^5.4.0
@@ -98,6 +105,10 @@ importers:
         version: 5.9.3
 
   packages/missions:
+    dependencies:
+      '@artwalk/citizen-science':
+        specifier: workspace:*
+        version: link:../citizen-science
     devDependencies:
       typescript:
         specifier: ^5.4.0

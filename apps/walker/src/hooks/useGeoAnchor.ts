@@ -5,6 +5,14 @@ import { GeoAnchorEngine } from "@artwalk/geo-anchor";
 import type { AnchorMatch, DevicePosition } from "@artwalk/geo-anchor";
 import { supabase } from "@/lib/supabase";
 
+interface ArtworkNearRow {
+  id: string;
+  lat: number;
+  lng: number;
+  activation_radius_m: number;
+  facing_bearing: number | null;
+}
+
 const POLL_INTERVAL_MS = 3_000;
 const NEARBY_RADIUS_M  = 200;
 
@@ -23,11 +31,11 @@ export function useGeoAnchor() {
 
     if (rpcError || !data) return;
 
-    const candidates = data.map((row) => ({
+    const candidates = (data as ArtworkNearRow[]).map((row) => ({
       id: row.id,
       coords: { latitude: row.lat, longitude: row.lng },
       activationRadius: row.activation_radius_m,
-      facingBearing: row.facing_bearing ?? undefined,
+      ...(row.facing_bearing !== null ? { facingBearing: row.facing_bearing } : {}),
       artworkId: row.id,
     }));
 
@@ -46,7 +54,7 @@ export function useGeoAnchor() {
           coords: {
             latitude: geo.coords.latitude,
             longitude: geo.coords.longitude,
-            altitude: geo.coords.altitude ?? undefined,
+            ...(geo.coords.altitude !== null ? { altitude: geo.coords.altitude } : {}),
           },
           accuracyMeters: geo.coords.accuracy,
           timestamp: geo.timestamp,

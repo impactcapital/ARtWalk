@@ -13,7 +13,7 @@ export interface ARScene {
 export interface ARRendererOptions {
   backend: ARBackend;
   /** 8th Wall API key — required when backend is '8thwall' */
-  apiKey?: string;
+  apiKey?: string | undefined;
   /** DOM element the renderer mounts into */
   container: HTMLElement;
   onReady?: () => void;

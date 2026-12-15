@@ -61,25 +61,25 @@ export class GeoAnchorEngine {
       ? this.smoothingAlpha * 0.4
       : this.smoothingAlpha;
 
-    this.smoothed = {
+    const prev = this.smoothed;
+    const altitude =
+      raw.coords.altitude !== undefined && prev.coords.altitude !== undefined
+        ? prev.coords.altitude * (1 - weight) + raw.coords.altitude * weight
+        : raw.coords.altitude;
+
+    const next: DevicePosition = {
       coords: {
-        latitude:
-          this.smoothed.coords.latitude * (1 - weight) +
-          raw.coords.latitude * weight,
-        longitude:
-          this.smoothed.coords.longitude * (1 - weight) +
-          raw.coords.longitude * weight,
-        altitude:
-          raw.coords.altitude !== undefined && this.smoothed.coords.altitude !== undefined
-            ? this.smoothed.coords.altitude * (1 - weight) + raw.coords.altitude * weight
-            : raw.coords.altitude,
+        latitude: prev.coords.latitude * (1 - weight) + raw.coords.latitude * weight,
+        longitude: prev.coords.longitude * (1 - weight) + raw.coords.longitude * weight,
+        ...(altitude !== undefined ? { altitude } : {}),
       },
-      compassHeading: raw.compassHeading,
+      ...(raw.compassHeading !== undefined ? { compassHeading: raw.compassHeading } : {}),
       accuracyMeters: raw.accuracyMeters,
       timestamp: raw.timestamp,
     };
+    this.smoothed = next;
 
-    return this.smoothed;
+    return next;
   }
 
   /**

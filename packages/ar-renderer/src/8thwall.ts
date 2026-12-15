@@ -12,7 +12,7 @@ declare global {
       RuntimeError: { pipelineModule: () => unknown };
     };
     AFRAME: {
-      scenes: Array<{ emit: (event: string) => void };
+      scenes: Array<{ emit: (event: string) => void }>;
     };
   }
 }

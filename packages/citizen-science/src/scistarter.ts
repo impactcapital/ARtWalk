@@ -297,6 +297,6 @@ export async function creditSciStarterParticipation(params: {
       type:        "Point",
       coordinates: [params.lng, params.lat],
     },
-    when: new Date().toISOString().replace("Z", "").split(".")[0],
+    when: new Date().toISOString().slice(0, 19),
   });
 }

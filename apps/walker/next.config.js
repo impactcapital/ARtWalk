@@ -9,6 +9,14 @@ const nextConfig = {
     "@artwalk/data-refinery",
     "@artwalk/spatial-content",
   ],
+  webpack(config) {
+    // Workspace packages import "./x.js" for TypeScript sources "./x.ts"
+    config.resolve.extensionAlias = {
+      ".js": [".ts", ".tsx", ".js"],
+      ".mjs": [".mts", ".mjs"],
+    };
+    return config;
+  },
   // PWA headers — full manifest + service worker wiring handled by next-pwa if added
   async headers() {
     return [

@@ -2,6 +2,7 @@
 
 import { useGeoAnchor } from "@/hooks/useGeoAnchor";
 import { useMissions } from "@/hooks/useMissions";
+import type { NearbyMission } from "@/hooks/useMissions";
 import { LEVEL_NAMES } from "@artwalk/missions";
 import Link from "next/link";
 
@@ -77,7 +78,7 @@ export default function MissionsPage() {
   );
 }
 
-function MissionCard({ mission, isActive }: { mission: MissionPin; isActive: boolean }) {
+function MissionCard({ mission, isActive }: { mission: NearbyMission; isActive: boolean }) {
   const t = mission.template;
   if (!t) return null;
 

@@ -15,9 +15,9 @@ export interface MissionTemplate {
   /** Base XP awarded for completion */
   baseXp: number;
   /** SciStarter project ID to cross-credit participation */
-  sciStarterProjectId?: number;
+  sciStarterProjectId?: number | undefined;
   /** iNaturalist project slug to tag observations */
-  iNaturalistProjectSlug?: string;
+  iNaturalistProjectSlug?: string | undefined;
   /** Required photo evidence */
   requiresPhoto: boolean;
   /** Form fields the walker must fill in */
