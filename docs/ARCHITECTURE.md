@@ -58,6 +58,7 @@ Repo: `impactcapital/ARtWalk` (private). pnpm 9 workspaces with Turborepo.
 | `supabase/migrations` | v1 schema (artworks, mission pins, observations). | Built; see section 5 |
 | `supabase/functions` | Edge Functions: `nearby-anchors`, `record-visit`, `nearby-missions`, `submit-observation`, `validate-observation`, `export-dataset`, `leaderboard`. | Built; not yet deployed |
 | `supabase/schema_v2_interop_addon.sql` | Interoperability add-on for the v2 model. | Written; not yet run |
+| `data/ike/` | Source KML of Ike site locations, and `scripts/build-ike-sites.mjs`, which converts it to `apps/walker/public/data/ike-sites.geojson`. | Built |
 | `docs/` | This document and the interoperability standard. | Draft |
 
 Packages are consumed from TypeScript source. The walker's `next.config.js` lists them in `transpilePackages` and aliases `.js` imports to `.ts`. There is no separate package build step for the app.
@@ -67,7 +68,8 @@ Packages are consumed from TypeScript source. The walker's `next.config.js` list
 | Route | Purpose |
 |---|---|
 | `/` | Splash and entry |
-| `/walk` | Map of nearby artworks and missions, using live GPS |
+| `/walk` | List of nearby artworks, using live GPS. **There is no map on this page yet.** |
+| `/plan` | Staff planner: map of Ike sites with assumed WiFi coverage and art-placement candidates (section 13) |
 | `/ar/[anchorId]` | AR viewer for one artwork; records the visit on success |
 | `/missions` | Nearby citizen-science missions |
 | `/leaderboard` | City, district and team leaderboards |
@@ -199,3 +201,15 @@ Open, in rough priority order:
 - **PostGIS:** the geographic extension for Postgres.
 - **RLS:** row-level security; the database enforces who can read or write each row.
 - **PWA:** progressive web app; a website that behaves like an installed app.
+
+## 13. Ike site planner (downtown edition)
+
+Route `/plan` is a staff tool for planning art placement around the Ike sites.
+
+- **Data:** 197 unique Ike locations from `data/ike/MIA-IKE-600_map_pins.kml`, in 21 groups (600 to 620). The KML lists every location twice (suffixes 1 and 2) at identical coordinates; the converter merges them into one site and keeps both panel names. We assume the two entries are two sides of one unit: confirm with the Ike data owner. The sites cover far more than downtown, so use the group filter; downtown groups have not been identified by name.
+- **What it does:** click a site (map or list) to see its details; set an assumed WiFi range globally or per site; drop art candidates on the map and see which fall inside the nearest site's assumed range; export the candidates as GeoJSON. State is kept in the browser only (localStorage). It is not yet saved to Supabase and not shared between staff.
+- **Limits:** the WiFi range is an assumed circle, not measured signal or a propagation model. Treat it as a planning aid and field-test. The default of 50 m is a placeholder, not a manufacturer figure.
+- **Basemap:** currently OpenStreetMap's public tile server, which is fine for light internal use but not for public launch traffic. Production needs a proper tile provider.
+- **Regenerating the data:** after replacing the KML, run `node scripts/build-ike-sites.mjs`.
+
+Not built yet: a visitor-facing map on `/walk`, saved shared plans, real signal measurements, and linking candidates to `pieces` and `locations` in the database.
