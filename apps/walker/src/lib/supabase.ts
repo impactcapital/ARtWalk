@@ -15,6 +15,10 @@ function getClient(): SupabaseClient {
   return client;
 }
 
+export const supabaseConfigured = Boolean(
+  process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+);
+
 // Created on first use so pages can be built without env vars.
 // Untyped until real types are generated: supabase gen types typescript --project-id <id>
 export const supabase = new Proxy({} as SupabaseClient, {

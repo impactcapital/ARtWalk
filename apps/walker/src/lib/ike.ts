@@ -13,6 +13,7 @@ export interface ArtCandidate {
   name: string;
   lon: number;
   lat: number;
+  notes?: string | undefined;
 }
 
 export interface Nearest {
