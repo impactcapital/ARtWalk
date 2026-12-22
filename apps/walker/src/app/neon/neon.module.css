@@ -1,0 +1,50 @@
+.app { --ink: #0a0a22; --cream: #fff4e2; --pink: #ff4f9a; --aqua: #2ff3e0; position: fixed; inset: 0; overflow: hidden; background: linear-gradient(#101a4a, #c2307e 48%, #ff9a56 62%, #04243a 62%); color: var(--cream); font-family: "Josefin Sans", "Century Gothic", sans-serif; }
+.view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.view:active { cursor: grabbing; }
+.app button { font: 600 18px/1.2 "Josefin Sans", sans-serif; color: var(--ink); background: var(--pink); border: 0; min-height: 50px; padding: 14px 20px 10px; cursor: pointer; text-align: left; transition: background 0.15s; }
+.app button:focus-visible, .app a:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+
+.title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 24px max(40px, env(safe-area-inset-bottom)); text-align: center; pointer-events: none; background: linear-gradient(transparent 45%, rgba(6, 8, 30, 0.78)); }
+.title > * { pointer-events: auto; }
+.title h1 { position: absolute; top: 9svh; left: 0; right: 0; margin: 0; font: 400 clamp(68px, 21vw, 190px) / 0.98 "Monoton", sans-serif; color: var(--cream); text-shadow: 0 0 22px rgba(255, 79, 154, 0.95), 0 0 70px rgba(255, 79, 154, 0.6); pointer-events: none; }
+.title h1 span { display: block; }
+.title h1 span + span { color: #c6fff8; text-shadow: 0 0 22px rgba(47, 243, 224, 0.9), 0 0 70px rgba(47, 243, 224, 0.5); }
+.year { font-size: 26px; font-weight: 600; margin: 0 0 10px; }
+.pitch { font-size: 20px; line-height: 1.4; max-width: 25em; margin: 0 0 24px; }
+.app .go { font-size: 22px; padding: 20px 34px 15px; }
+.hint { font-size: 16px; margin: 16px 0 0; opacity: 0.85; }
+
+.tools { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; display: flex; gap: 8px; }
+.app .tools button { font-size: 16px; min-height: 44px; padding: 13px 14px 9px; background: rgba(8, 10, 34, 0.72); color: var(--cream); }
+
+.story { position: absolute; left: 0; bottom: 0; width: min(100%, 640px); max-height: 62svh; overflow-y: auto; padding: 26px 22px max(24px, env(safe-area-inset-bottom)); background: rgba(8, 10, 34, 0.84); outline: none; animation: rise 0.45s ease-out; }
+.place { margin: 0 0 10px; font-size: 19px; font-weight: 600; color: var(--aqua); }
+.endTitle { margin: 0 0 14px; font: 400 clamp(30px, 8.6vw, 46px) / 1.12 "Monoton", sans-serif; color: var(--pink); }
+.story p { margin: 0 0 20px; font-size: 19px; line-height: 1.45; text-wrap: pretty; }
+.story h3 { margin: 0 0 6px; font-size: 19px; }
+.choices { display: grid; gap: 8px; }
+.app .quiet { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 2px rgba(255, 244, 226, 0.45); }
+.stops { list-style: none; margin: 0 0 20px; padding: 0; }
+.stops li { padding: 10px 0; border-bottom: 1px solid rgba(255, 244, 226, 0.2); line-height: 1.35; }
+.stops a { display: block; padding: 4px 0; font-size: 19px; font-weight: 600; color: var(--aqua); }
+.stops span { font-size: 17px; }
+.notice { position: absolute; top: 74px; left: 14px; right: 14px; margin: 0 auto; max-width: 480px; padding: 14px 16px 10px; background: var(--cream); color: var(--ink); font-size: 17px; }
+
+.flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(#ff4f9a, #ffe08a 50%, #2ff3e0); transition: opacity 0.4s ease-in; }
+.flashOn { opacity: 1; }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+
+@media (min-width: 900px) {
+  .story { left: 40px; bottom: 40px; width: 480px; padding: 28px 28px 26px; }
+  .title { align-items: flex-start; text-align: left; padding: 0 64px 56px; }
+  .title h1 { left: 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story { animation: none; }
+  .flash { transition: none; background: var(--ink); }
+}
+@media (hover: hover) {
+  .app button:hover { background: var(--cream); }
+  .app .tools button:hover { background: var(--ink); }
+  .app .quiet:hover { background: rgba(255, 244, 226, 0.14); }
+}
